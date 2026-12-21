@@ -1,0 +1,13 @@
+name: uv_server
+description: "The UV steriliser's controller itself lets water through only once the lamp has warmed up: it refuses to open the valve before that, naming the time left, and closes it the moment the lamp fails or is switched off."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  mcp_server: ^3.0.0
+
+dev_dependencies:
+  lints: ^3.0.0

@@ -1,0 +1,9 @@
+{
+  "type": "application",
+  "title": "Lamp Warmup",
+  "version": "1.0.0",
+  "initialRoute": "/",
+  "routes": {
+    "/": "ui://pages/steriliser"
+  }
+}

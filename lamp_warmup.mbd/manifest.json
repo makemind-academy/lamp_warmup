@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "id": "com.makemind.sample.lamp_warmup",
+    "name": "Lamp Warmup",
+    "version": "1.0.1",
+    "schemaVersion": "1.0.0",
+    "type": "application",
+    "entryPoint": "ui.app",
+    "description": "The UV steriliser's controller itself lets water through only once the lamp has warmed up: it refuses to open the valve before that, naming the time left, and closes it the moment the lamp fails or is switched off.",
+    "provider": "MakeMind",
+    "license": "MIT",
+    "category": "business",
+    "tags": [
+      "sample"
+    ],
+    "publisher": {
+      "name": "makemind.dev",
+      "email": "dev@makemind.dev"
+    }
+  },
+  "compatibility": { "minRuntimeVersion": "0.1.0" }
+}

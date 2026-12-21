@@ -1,0 +1,35 @@
+{
+  "type": "page",
+  "title": "Borehole steriliser",
+  "version": "1.0.0",
+  "state": { "initial": { "d": { "lamp": "waiting for the controller", "alert": false, "valve": "", "untreated": "", "log": [], "source": "" } } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "farm://borehole/steriliser", "binding": "d" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "HIGH MEADOW FARM · BOREHOLE WATER · UV STERILISER",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "text", "text": "{{d.lamp}}",
+          "style": { "fontSize": 30, "fontWeight": "bold", "color": "{{d.alert ? theme.color.error : theme.color.primary}}" } },
+        { "type": "text", "text": "{{d.valve}}", "style": { "fontSize": 18, "color": "#475569" } },
+        { "type": "text", "text": "{{d.untreated}}", "style": { "fontSize": 14, "color": "#475569" } },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Lamp on",
+            "onTap": { "type": "tool", "tool": "uv.lamp_on", "params": {} } },
+          { "type": "button", "label": "Open valve",
+            "onTap": { "type": "tool", "tool": "uv.open", "params": {} } },
+          { "type": "button", "label": "Stand-in: lamp burns out",
+            "onTap": { "type": "tool", "tool": "uv.fail", "params": {} } }
+        ] },
+        { "type": "box", "width": 600,
+          "child": { "type": "list", "items": "{{d.log}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 14, "color": "#475569" } } } },
+        { "type": "text", "text": "The controller opens the valve only with the lamp ready, and closes it the moment the lamp fails",
+          "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{d.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}
